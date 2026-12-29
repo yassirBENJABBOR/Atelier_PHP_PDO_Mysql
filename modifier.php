@@ -18,6 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($erreurs)) {
         modifier_tach($id,$valeurs);
+        definir_message('Tâche modifiée.');
         header('Location: index.php');
         exit;
     }

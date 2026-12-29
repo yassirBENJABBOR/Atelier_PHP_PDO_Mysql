@@ -13,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($erreurs)) {
         ajouter_tache($valeurs);
+        definir_message('Tâche ajoutée.');
         header('Location: index.php');
         exit;
     }

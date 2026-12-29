@@ -100,4 +100,23 @@ function supprimer_tache($id){
 }
 
 
+
+function filtrer_taches($texte,$etat){
+
+    $sql = 'SELECT c.id, c.titre, c.date_limite, c.etat, p.nom AS projet
+            FROM tache c
+            JOIN projet p ON p.id = c.projet_id
+            WHERE c.titre LIKE :texte';
+    $valeurs = ['texte' => "%$texte%"];
+
+    if ($etat !== '') {
+        $sql = $sql . ' AND c.etat = :etat';
+        $valeurs['etat'] = $etat;
+    }
+
+    return lire($sql . ' ORDER BY c.id', $valeurs);
+
+}
+
+
 ?>

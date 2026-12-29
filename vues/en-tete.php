@@ -16,4 +16,8 @@
   </nav>
 </header>
 <main class="mx-auto max-w-5xl px-5 py-8">
-<!-- Le message arrive ici -->
+
+<?php $message = lire_message(); ?>
+<?php if ($message): ?>
+  <p class="mb-6 rounded-lg bg-green-100 px-5 py-3 font-semibold text-green-900"><?= e($message) ?></p>
+<?php endif; ?>
