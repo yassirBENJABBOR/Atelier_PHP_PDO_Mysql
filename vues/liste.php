@@ -10,7 +10,7 @@
 
 <table class="w-full text-left">
   <tr class="border-b-2 border-stone-900">
-    <th class="py-3">Titre</th><th>Date limite</th><th>État</th><th>Projet</th><th></th>
+    <th class="py-3">Titre</th><th>Date limite</th><th>État</th><th>Projet</th><th>Action</th>
   </tr>
   <?php foreach ($lignes as $ligne): ?>
   <tr class="border-b border-stone-200">

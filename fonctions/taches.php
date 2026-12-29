@@ -3,7 +3,7 @@
 
 function  lister_taches(){
 
-    $lignes = lire('SELECT c.titre, p.nom ,date_limite,etat
+    $lignes = lire('SELECT c.id, c.titre, p.nom ,date_limite,etat
     FROM tache c 
     JOIN projet p ON p.id = c.projet_id;');
 
@@ -73,5 +73,31 @@ function ajouter_tache($tache)
         ]
     );
 }
+
+function trouver_tache($id){
+    return lire_une('SELECT * FROM tache WHERE id = :id', ['id' => $id]);
+
+}
+
+
+function modifier_tach($id, $tache){
+    executer(
+        'UPDATE tache
+         SET titre = :titre, date_limite= :date_limite,etat = :etat ,projet_id= :projet_id
+         WHERE id = :id',
+        ['titre' => $tache['titre'],
+         'date_limite' => $tache['date_limite'],
+         'etat' => $tache['etat'] ,
+         'projet_id' => $tache['projet_id'] ,
+         'id' => $id]
+    );
+}
+
+
+function supprimer_tache($id){
+    executer('DELETE FROM tache WHERE id = :id ;',['id' =>$id]);
+
+}
+
 
 ?>
